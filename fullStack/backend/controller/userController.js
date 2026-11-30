@@ -18,7 +18,7 @@ const registerUser = async(req, res) =>{
             data: data
         })
 
-    }catch(error){
+    }catch(error){i
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
