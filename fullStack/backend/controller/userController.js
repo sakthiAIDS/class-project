@@ -1,8 +1,27 @@
 const User = require("../models/user")
 
-const registerUser = async(req, res) =>{
-    try{
-        const { name, email, password, age} = req.body
+
+const registerUser = async (req, res) => {
+    try {
+        const { name, email, password, age } = req.body
+
+        if (!name || !email || !password || !age) {
+            return res.status(400).json({
+                success: false,
+                message: "All fields are Required"
+            })
+        }
+
+        const existingUser = await User.findOne({ email })
+
+        if (existingUser) {
+            return res.status(409).json({
+                success: false,
+                exist: true,
+                message: "User already exists",
+                data: email
+            })
+        }
 
         const data = new User({
             name,
@@ -12,19 +31,61 @@ const registerUser = async(req, res) =>{
         })
 
         await data.save()
-        res.status(200).json({
+
+        return res.status(200).json({
             success: true,
             message: "Data stored successfully",
             data: data
         })
 
-    }catch(error){i
-        res.status(500).json({
+    } catch (error) {
+        return res.status(500).json({
             success: false,
-            message: "Registraiton failed",
-            data: error
+            message: "Registration failed",
+            data: error.message
         })
     }
 }
 
-module.exports = {registerUser}
+const loginuser = async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        const user = await User.findOne({ email });
+
+        if (!user) {
+            return res.status(404).json({
+                success: false,
+                message: "No user found"
+            });
+        }
+
+        if (user.password !== password) {
+            return res.status(400).json({
+                success: false,
+                message: "Password is wrong"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Login success",
+            data: {
+                id: user._id,
+                name: user.name,
+                password: user.password,
+                email: user.email,
+                age: user.age
+            }
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: "Login failed",
+            data: error.message
+        });
+    }
+};
+
+module.exports = { registerUser, loginuser };

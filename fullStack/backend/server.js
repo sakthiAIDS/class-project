@@ -7,7 +7,7 @@ const dotenv = require("dotenv")
 dotenv.config()
 connectDB()
 
-const userRoutes = require("./routes/userRoutes");
+const userRoutes = require("./routes/userRoutes")
 
 const app = express()
 
