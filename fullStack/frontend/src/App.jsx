@@ -14,7 +14,7 @@ import Register from './pages/register'
 import './App.css'
 import Admin from './pages/admin/adminlayout'
 import UserDetails from './pages/admin/userdetails'
-import AdminDashboard from './pages/admin/dashboard'
+import AdminDashboard from './pages/Admin/dashboard'
 import AdminSettings from './pages/admin/settings'
 
 function App() {

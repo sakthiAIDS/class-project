@@ -1,19 +1,15 @@
 const User = require("../models/user")
 const bcrypt = require("bcrypt")
-//registerUser() : New user register pannum.
 const registerUser = async (req, res) => {
     try {
         const { name, email, password, age } = req.body
-
       //  if (!name || !email || !password || !age) {
         //    return res.status(400).json({
           //      success: false,
             //    message: "All fields are Required"
             //})
        // }
-
         const existingUser = await User.findOne({ email })
-
         if (existingUser) {
             return res.status(409).json({
                 success: false,
@@ -23,22 +19,18 @@ const registerUser = async (req, res) => {
             })
         }
         const hashedpassword = await bcrypt.hash(password,14);
-
         const data = new User({
             name,
             email,
             password:hashedpassword,
             age
         })
-
         await data.save()
-
         return res.status(200).json({
             success: true,
             message: "Data stored successfully",
             data: data
         })
-
     } catch (error) {
     if (error.name === "ValidationError") {
         return res.status(400).json({
@@ -47,7 +39,6 @@ const registerUser = async (req, res) => {
             data: error.message
         });
     }
-
     if (error.code === 11000) {
         return res.status(409).json({
             success: false,
@@ -55,7 +46,6 @@ const registerUser = async (req, res) => {
             data: error.message
         });
     }
-
     return res.status(500).json({
         success: false,
         message: "Registration failed",
@@ -63,21 +53,16 @@ const registerUser = async (req, res) => {
     });
 }
 }
-
-//findOne() use panni existing user check pannirukkaru. save() use panni database-la store pannirukkaru.
-
 const loginuser = async (req, res) => {
     try {
         const { email, password } = req.body;
         const user = await User.findOne({ email });
-
         if (!user) {
             return res.status(404).json({
                 success: false,
                 message: "No user found"
             });
         }
-
         const validpassword = await bcrypt.compare(
             password,user.password
         )
@@ -87,7 +72,6 @@ const loginuser = async (req, res) => {
                 message: "Password is wrong"
             });
         }
-
         return res.status(200).json({
             success: true,
             message: "Login success",
@@ -99,7 +83,6 @@ const loginuser = async (req, res) => {
                 age: user.age
             }
         });
-
     } catch (error) {
     return res.status(500).json({
         success: false,
@@ -108,5 +91,21 @@ const loginuser = async (req, res) => {
     });
 }
 }
+const getusers = async (req, res) => {
+    try {
+        const users = await User.find().select("-password");
 
-module.exports = { registerUser, loginuser };
+        res.status(200).json({
+            success: true,
+            message: "data fetched",
+            data: users
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "data missing"
+        });
+    }
+}
+module.exports = { registerUser, loginuser,getusers };
