@@ -1,5 +1,5 @@
 const User = require("../models/user")
-
+const bcrypt = require("bcrypt")
 //registerUser() : New user register pannum.
 const registerUser = async (req, res) => {
     try {
@@ -22,11 +22,12 @@ const registerUser = async (req, res) => {
                 data: email
             })
         }
+        const hashedpassword = await bcrypt.hash(password,14);
 
         const data = new User({
             name,
             email,
-            password,
+            password:hashedpassword,
             age
         })
 
@@ -68,7 +69,6 @@ const registerUser = async (req, res) => {
 const loginuser = async (req, res) => {
     try {
         const { email, password } = req.body;
-
         const user = await User.findOne({ email });
 
         if (!user) {
@@ -78,7 +78,10 @@ const loginuser = async (req, res) => {
             });
         }
 
-        if (user.password !== password) {
+        const validpassword = await bcrypt.compare(
+            password,user.password
+        )
+        if (!validpassword) {
             return res.status(400).json({
                 success: false,
                 message: "Password is wrong"

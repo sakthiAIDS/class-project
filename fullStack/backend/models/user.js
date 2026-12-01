@@ -1,4 +1,3 @@
-//Database-la user details eppadi store aaganum nu define pannirukkaru.
 const mongoose = require("mongoose");
 const userSchema = new mongoose.Schema({
     name: {
