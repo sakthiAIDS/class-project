@@ -37,7 +37,6 @@ function Login() {
             console.log(error);
         }
     }
-
     return (
         <div className="min-h-screen bg-green-100 flex justify-center items-center">
             <form onSubmit={handlesubmit} className="bg-white w-96 p-8 rounded-lg shadow-lg">
