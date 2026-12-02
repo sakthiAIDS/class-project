@@ -2,7 +2,6 @@ const User = require("../models/user")
 const bcrypt = require("bcrypt")
 const JWT = require("jsonwebtoken")
 
-//registerUser() : New user register pannum.
 const registerUser = async (req, res) => {
     try {
         const { name, email, password, age } = req.body
@@ -66,7 +65,6 @@ const registerUser = async (req, res) => {
 }
 }
 
-//findOne() use panni existing user check pannirukkaru. save() use panni database-la store pannirukkaru.
 
 const loginuser = async (req, res) => {
     try {
