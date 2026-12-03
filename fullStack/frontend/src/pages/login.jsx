@@ -1,6 +1,7 @@
 import API from "../components/api";
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { jwtDecode } from "jwt-decode";
 
 function Login() {
 
@@ -25,11 +26,19 @@ function Login() {
             const response = await API.post("/api/users/login", logindata);
 
             if (response.data.success === true) {
-                alert("Login Success");
+                localStorage.setItem("token",response.data.token)
+                const decode=jwtDecode(response.data.token)
+                console.log(decode)
 
+                if(decode.role=="admin"){
+                alert("Login Success");
+                navigate("/adminlayout/admindashboard",{state:response.data.user})
+                }else{
+                alert("login success")
                 navigate("/dashboard", {
                     state: response.data.user
                 });
+            }
             }
         }
         catch (error) {
@@ -37,6 +46,7 @@ function Login() {
             console.log(error);
         }
     }
+
     return (
         <div className="min-h-screen bg-green-100 flex justify-center items-center">
             <form onSubmit={handlesubmit} className="bg-white w-96 p-8 rounded-lg shadow-lg">
