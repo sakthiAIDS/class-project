@@ -60,6 +60,12 @@ function Login() {
                 <input className="w-full border p-2 rounded mb-5 outline-none focus:border-blue-500" type="password" placeholder="Enter password" name="password" onChange={handleChange} />
 
                 <button type="submit" className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Login</button>
+                <p className="mt-4 text-center text-sm text-gray-600">
+                    Don't have an account?{" "}
+                    <button type="button" onClick={() => navigate("/register")} className="font-semibold text-blue-600 hover:text-blue-700 hover:underline">
+                        Register
+                    </button>
+                </p>
 
             </form>
         </div>
