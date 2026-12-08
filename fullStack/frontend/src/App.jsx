@@ -1,22 +1,19 @@
-import { useState } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-
 import Login from './pages/login'
 import Projects from './pages/project'
 import Tasks from './pages/tasks'
-import Team from './pages/team'
-import Settings from './pages/settings'
+import Team from './pages/Team'
+import Settings from './pages/Settings'
 import Dashboard from './pages/Dashboard'
-import Clients from './pages/clients'
-import Calender from './pages/calender'
+import Clients from './pages/Clients'
+import Calender from './pages/Calender'
 import Register from './pages/register'
 
 import './App.css'
-import Admin from './pages/admin/adminlayout'
-import UserDetails from './pages/admin/userdetails'
-import AdminDashboard from './pages/Admin/dashboard'
-import AdminSettings from './pages/admin/settings'
 
+import Admin from './pages/Admin/adminlayout'
+import UserDetails from './pages/Admin/userDetails'
+import AdminDashboard from './pages/Admin/dashboard'
+import AdminSettings from './pages/Admin/settings'
 function App() {
   const [count, setCount] = useState(0)
   const [email, setEmail] = useState("")

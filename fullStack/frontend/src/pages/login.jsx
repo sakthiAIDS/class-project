@@ -32,11 +32,11 @@ function Login() {
 
                 if(decode.role=="admin"){
                 alert("Login Success");
-                navigate("/adminlayout/admindashboard",{state:response.data.user})
+                navigate("/adminlayout/admindashboard",{state:response.data.data})
                 }else{
                 alert("login success")
                 navigate("/dashboard", {
-                    state: response.data.user
+                    state: response.data.data
                 });
             }
             }

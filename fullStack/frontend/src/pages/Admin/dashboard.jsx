@@ -12,7 +12,7 @@ function AdminDashboard() {
                     console.log(response.data.message);
                 }
             } catch (error) {
-                console.error(error.response?.message);
+                console.error(error.response?.data?.message || error.message);
             }
         };
         getUsers();
