@@ -9,25 +9,22 @@ const ratelimit = require("./middleware/ratelimitmiddleware")
 dotenv.config()
 connectDB()
 const userRoutes = require("./routes/userRoutes")
+const authRoutes = require("./routes/authRoutes")
 const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
-const allowedorigins = [
-  " http://localhost:5174"
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174"
 ]
 const corsOptions = {
-   origin : function(origin,callback){
-    if(!origin){
-      return callback(null,true)
+   origin: function(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true)
     }
-    if(allowedorigins.includes(origin)){
-      callback(null,true);
-    }
-    else{
-      callback(new Error ("Not allowed by CORS"))
-    }
+    return callback(new Error("Not allowed by CORS"))
    },
-   methods : ["GET", "POST", "PUT", "DELETE", "PATCH"],
-   allwedHeader : ["content-type", "Authorization"]
+   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
+   allowedHeaders: ["Content-Type", "Authorization"]
 }
 app.use(cors(corsOptions))
 app.use(express.json())
