@@ -14,7 +14,7 @@ const limiter = require("./middleware/ratelimitmiddleware")
 const app = express()
 const allowedOrigins = [
   "http://localhost:5173",
-  "http://localhost:5174"
+  "https://class-project-t5ry.vercel.app"
 ]
 const corsOptions = {
    origin: function(origin, callback) {
