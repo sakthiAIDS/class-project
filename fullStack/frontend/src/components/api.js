@@ -1,7 +1,8 @@
+
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://class-project-t5ry.vercel.app",
+  baseURL: "https://class-project-t5ry.vercel.app/api",
 });
 
 API.interceptors.request.use((config) => {
