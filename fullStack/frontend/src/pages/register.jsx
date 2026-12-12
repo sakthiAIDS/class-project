@@ -13,21 +13,17 @@ function Register() {
     });
 
     const onSubmit1 = async (data) => {
-        console.log(data);
-
         try {
-            const response = await API.post("/api/auth/register", data);
-            console.log("Backend response:", response.data);
+            const response = await API.post("/auth/register", data);
 
             if (response.data.success === true) {
                 alert("Register success");
                 navigate("/");
             }else{
-                console.log(response.data)
+                alert(response.data.message || "Registration failed");
             }
         }
         catch (error) {
-            console.log(error);
             alert(error.response?.data?.message || "Registration failed");
         }
     };
